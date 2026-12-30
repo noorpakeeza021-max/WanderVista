@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WanderWorld – Explore Beyond Limits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fixed navigation -->
+  <header id="navbar">
+    <a href="#home" class="logo">Wander<span>World</span></a>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="navLinks">
+      <a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#packages">Packages</a>
+      <a href="#about">About Us</a><a href="#contact">Contact</a>
+      <button class="btn" id="loginBtn">Login / Sign Up</button>
+    </nav>
+  </header>
+
+  <!-- Hero with image slider and trip search -->
+  <section id="home" class="hero">
+    <div id="slides"></div>
+    <div class="hero-content">
+      <h1>Discover Your Next Adventure</h1>
+      <p>Explore breathtaking destinations and create unforgettable memories.</p>
+      <a href="#destinations" class="btn">Explore Destinations</a>
+    </div>
+    <div id="dots"></div>
+    <form id="searchForm" class="search" novalidate>
+      <label>Destination<input name="destination" list="places" placeholder="Where to?"></label>
+      <label>Departure Date<input type="date" name="depart" required></label>
+      <label>Return Date<input type="date" name="return" required></label>
+      <label>Travelers<input type="number" name="travelers" min="1" max="20" value="2" required></label>
+      <button class="btn">Search</button>
+    </form>
+    <datalist id="places"></datalist>
+  </section>
+
+  <section id="destinations">
+    <h2>Popular Destinations</h2>
+    <div class="filters">
+      <input id="destSearch" type="search" placeholder="Search destinations" aria-label="Search destinations">
+      <select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select>
+    </div>
+    <div class="grid" id="destGrid"></div>
+    <p id="noResults" hidden>No destinations match. Try another name or choose “All countries”.</p>
+  </section>
+
+  <section id="packages" class="dark">
+    <h2>Travel Packages</h2>
+    <div class="grid" id="packageGrid"></div>
+  </section>
+
+  <section id="why">
+    <h2>Why Choose Us?</h2>
+    <div class="features">
+      <article><i>💰</i><h3>Affordable Prices</h3><p>Clear per-person fares with no surprise fees.</p></article>
+      <article><i>🌍</i><h3>Best Destinations</h3><p>Places chosen for scenery, culture and safety.</p></article>
+      <article><i>🧭</i><h3>Professional Guides</h3><p>Local experts who know every story and shortcut.</p></article>
+      <article><i>⚡</i><h3>Easy Booking</h3><p>Reserve your trip with one short form.</p></article>
+      <article><i>🎧</i><h3>24/7 Customer Support</h3><p>Real help before, during and after travel.</p></article>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=75" alt="A van on an open road trip">
+    <div>
+      <h2>About Us</h2>
+      <p>WanderWorld exists to make travelling easier, more affordable and more enjoyable. We bring destinations, hotels, guides and transport together so you can spend less time planning and more time exploring.</p>
+      <p>From the boulevards of Paris to the peaks of Hunza, we design journeys for students, families, couples and solo explorers.</p>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <div class="grid" id="reviewGrid"></div>
+  </section>
+
+  <section id="contact" class="dark">
+    <h2>Contact Us</h2>
+    <div class="contact">
+      <form id="contactForm" novalidate>
+        <input name="name" placeholder="Name" aria-label="Name" required minlength="2">
+        <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+        <input name="subject" placeholder="Subject" aria-label="Subject" required minlength="3">
+        <textarea name="message" rows="5" placeholder="Message (at least 10 characters)" aria-label="Message" required minlength="10"></textarea>
+        <button class="btn">Send Message</button>
+      </form>
+      <address>
+        <p>📍 Saddar, Rawalpindi, Pakistan</p>
+        <p>📞 <a href="tel:+92511234567">+92 51 123 4567</a></p>
+        <p>✉️ <a href="mailto:hello@wanderworld.example">hello@wanderworld.example</a></p>
+        <div class="social"></div>
+      </address>
+    </div>
+  </section>
+
+  <footer>
+    <div><a href="#home" class="logo">Wander<span>World</span></a><p>Explore Beyond Limits</p><div class="social"></div></div>
+    <div><h3>Quick Links</h3><a href="#home">Home</a><a href="#packages">Packages</a><a href="#about">About Us</a><a href="#contact">Contact</a></div>
+    <div id="footerPlaces"><h3>Popular Destinations</h3></div>
+    <div><h3>Contact</h3><p>Saddar, Rawalpindi</p><p>+92 51 123 4567</p><p>hello@wanderworld.example</p></div>
+    <small>© <span id="year"></span> WanderWorld. All rights reserved.</small>
+  </footer>
+
+  <button id="topBtn" aria-label="Back to top">↑</button>
+  <dialog id="modal"><button class="close" aria-label="Close">×</button><div id="modalBody"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
